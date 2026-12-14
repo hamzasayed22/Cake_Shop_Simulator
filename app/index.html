@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cake Shop Simulation</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header><div><h1>Cake shop planner</h1></div></header>
+    <section class="layout">
+      <aside class="panel controls">
+        <h2>Model assumptions</h2>
+        <div class="form-grid">
+          <label>Selling price ($)<input id="price" type="number" min="0" step="0.01" value="4.5"></label>
+          <label>Unit cost ($)<input id="cost" type="number" min="0" step="0.01" value="2"></label>
+          <label>Day-old salvage ($)<input id="salvage" type="number" min="0" step="0.01" value="1.5"></label>
+          <label>Simulation days<input id="days" type="number" min="1" step="1" value="20"></label>
+          <label class="seed-field">Random seed<input id="seed" type="number" step="1" value="42"></label>
+        </div>
+        <div class="dist-head"><h3>Demand distribution</h3><span id="probTotal">'CDF'Total 100%</span></div>
+        <div class="demand-head" aria-hidden="true"><span>Demand</span><span>Probabilities</span><span>CDF</span><span></span></div>
+        <div id="demandRows" class="demand-rows"></div>
+        <button class="secondary" id="addDemand">＋ Add demand value</button>
+        <button class="primary" id="run">Run simulation</button>
+      </aside>
+      <section class="results">
+        <div class="cards">
+          <article class="metric"><span>Recommended bake</span><strong id="bestQty">—</strong><small>cakes per day</small></article>
+          <article class="metric"><span>Estimated daily profit</span><strong id="bestProfit">—</strong><small>average over simulation</small></article>
+          <article class="metric"><span>Best quantity profit</span><strong id="bestTotal">—</strong><small>simulated total</small></article>
+        </div>
+        <article class="panel chart-panel"><div class="panel-title"><div><h2>Profit by bake quantity</h2><p>Average simulated daily profit</p></div><button id="download" class="secondary">Download Excel</button></div><canvas id="profitChart"></canvas></article>
+        <article class="panel chart-panel"><div class="panel-title"><div><h2>Daily profit sample</h2><p id="sampleCaption">At the recommended bake quantity</p></div><button id="preview" class="secondary">Preview workbook</button></div><canvas id="dailyChart"></canvas></article>
+        <article class="panel table-panel"><h2>Results table</h2><div class="table-scroll"><table><thead><tr><th>Quantity</th><th>Average profit/day</th><th>Total simulated profit</th></tr></thead><tbody id="resultsBody"></tbody></table></div></article>
+        <article class="panel workbook" id="workbookPanel" hidden><div class="panel-title"><h2>Workbook preview</h2><button id="closePreview" class="secondary">Close</button></div><p>Sheets: Summary, Quantity Results, Daily Trials, Demand Distribution.</p><div class="table-scroll" id="workbookPreview"></div></article>
+      </section>
+    </section>
+    <footer></footer>
+  </main>
+  <script src="app.js"></script>
+</body></html>
